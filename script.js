@@ -1,4 +1,4 @@
-//Google API//
+//Google API 
 const API_KEY = 'AIzaSyC-OKQdKYw0v5Q84LryIpqQ-NkV44bvTuc';
   
 // Page Navigation
@@ -44,45 +44,6 @@ async function callGeminiAPI() {
         return;
     }
     
-//     async function callGeminiAPI() {
-//     const symptomInput = document.getElementById('symptomInput').value;
-//     const duration = document.getElementById('duration').value;
-//     const resultContainer = document.getElementById('result-container');
-
-//     if (!symptomInput) {
-//         resultContainer.innerHTML = '<p class="text-center text-red-500">Please enter your symptoms.</p>';
-//         return;
-//     }
-
-//     try {
-//         const response = await fetch('https://generativelanguage.googleapis.com/v1beta2/models/gemini-pro:generateContent?key=YOUR_API_KEY', {
-//             method: 'POST',
-//             headers: {
-//                 'Content-Type': 'application/json'
-//             },
-//             body: JSON.stringify({
-//                 contents: [{
-//                     parts: [{
-//                         text: `Symptoms: ${symptomInput}, Duration: ${duration}`
-//                     }]
-//                 }]
-//             })
-//         });
-
-//         if (!response.ok) {
-//             throw new Error(`API call failed with status: ${response.status}`);
-//         }
-
-//         const data = await response.json();
-//         const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
-//         resultContainer.innerHTML = `<p class="text-green-600">${reply}</p>`;
-//     } catch (error) {
-//         console.error('Error calling Gemini API:', error);
-//         resultContainer.innerHTML = `<p class="text-red-500">Error: ${error.message}</p>`;
-//     }
-// }
-
-
     // Display loading state with a spinner
     resultContainer.innerHTML = `
         <div class="text-center text-blue-600">
@@ -219,4 +180,5 @@ function updateStats() {
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
     showPage('home'); // Ensure the home page is active on initial load
+
 });
