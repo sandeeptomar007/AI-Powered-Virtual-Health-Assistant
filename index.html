@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthGuard - Your Personal Health Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="site-logo">
+                    <span>❤️ HealthGuard</span>
+                </div>
+                <div class="nav-links-container">
+                    <button onclick="showPage('home')" class="nav-link active">Home</button>
+                    <button onclick="showPage('stats')" class="nav-link">Statistics</button>
+                    <button onclick="showPage('articles')" class="nav-link">Articles</button>
+                    <button onclick="showPage('about')" class="nav-link">About Us</button>
+                    <button onclick="showPage('terms')" class="nav-link">Terms</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Take Control of Your Health Journey</h1>
+                <p class="hero-subtitle">AI-powered health insights and personalized recommendations at your fingertips</p>
+                <button onclick="scrollToPredictor()" class="cta-button">
+                    Check Your Symptoms
+                </button>
+            </div>
+        </section>
+
+        <section id="predictor" class="predictor-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">Smart Health Predictor</h2>
+                    <p class="section-subtitle">Describe your symptoms and get instant health insights</p>
+                </div>
+                <div class="predictor-card">
+                    <div class="predictor-grid">
+                        <div class="symptom-input-area">
+                            <h3 class="input-title">Enter Your Symptoms</h3>
+                            <div class="input-form">
+                                <div>
+                                    <label class="input-label">Describe Your Symptoms</label>
+                                    <textarea id="symptomInput" rows="6" class="symptom-textarea" placeholder="e.g., I have a headache, a mild fever, and a sore throat. It started about two days ago."></textarea>
+                                </div>
+                                <div>
+                                    <label class="input-label">Duration</label>
+                                    <select id="duration" class="duration-select">
+                                        <option value="less_than_day">Less than 1 day</option>
+                                        <option value="1-3_days">1-3 days</option>
+                                        <option value="4-7_days">4-7 days</option>
+                                        <option value="more_than_week">More than 1 week</option>
+                                    </select>
+                                </div>
+                                <button onclick="callGeminiAPI()" class="analyze-button">
+                                    Analyze Symptoms
+                                </button>
+                            </div>
+                        </div>
+                        <div class="health-assessment-area">
+                            <h3 class="assessment-title">Health Assessment</h3>
+                            <div id="result-container" class="assessment-result">
+                                <div class="initial-message">
+                                    <div class="message-icon">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <p>Describe your symptoms to get personalized health insights and recommendations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="conditions-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">Common Health Conditions</h2>
+                    <p class="section-subtitle">Quick guide for everyday health concerns</p>
+                </div>
+                <div class="conditions-grid">
+                    <div class="disease-card cold-card">
+                        <div class="card-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"></path>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Common Cold</h3>
+                        <p class="card-description">Viral infection affecting the upper respiratory tract</p>
+                        <div class="card-remedies">
+                            <h4 class="remedies-title">Home Remedies:</h4>
+                            <ul class="remedies-list">
+                                <li>• Warm salt water gargle</li>
+                                <li>• Steam inhalation</li>
+                                <li>• Ginger tea with honey</li>
+                                <li>• Plenty of rest and fluids</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="disease-card fever-card">
+                        <div class="card-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Fever</h3>
+                        <p class="card-description">Elevated body temperature indicating immune response</p>
+                        <div class="card-remedies">
+                            <h4 class="remedies-title">Home Care:</h4>
+                            <ul class="remedies-list">
+                                <li>• Stay hydrated with water and electrolytes</li>
+                                <li>• Cool compresses on forehead</li>
+                                <li>• Light clothing and bedding</li>
+                                <li>• Rest in a well-ventilated room</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="disease-card headache-card">
+                        <div class="card-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Headache</h3>
+                        <p class="card-description">Pain in head or neck region, various causes</p>
+                        <div class="card-remedies">
+                            <h4 class="remedies-title">Relief Methods:</h4>
+                            <ul class="remedies-list">
+                                <li>• Cold or warm compress</li>
+                                <li>• Hydration and caffeine in moderation</li>
+                                <li>• Gentle neck stretches</li>
+                                <li>• Rest in a dark, quiet room</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="stats" class="page">
+        <div class="section-container">
+            <div class="section-header">
+                <h1 class="page-title">Global Health Statistics</h1>
+                <p class="page-subtitle">Real-time data on global health trends and disease outbreaks</p>
+            </div>
+            <div class="stats-charts-grid">
+                <div class="chart-card">
+                    <h2 class="chart-title">COVID-19 Global Cases</h2>
+                    <div class="chart-container">
+                        <canvas id="covidChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h2 class="chart-title">Common Diseases Distribution</h2>
+                    <div class="chart-container">
+                        <canvas id="diseaseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-summary-grid">
+                <div class="stat-box blue-box">
+                    <div class="stat-number" id="totalCases">650M+</div>
+                    <div class="stat-label">Total COVID-19 Cases</div>
+                </div>
+                <div class="stat-box green-box">
+                    <div class="stat-number" id="recovered">630M+</div>
+                    <div class="stat-label">Recovered Cases</div>
+                </div>
+                <div class="stat-box red-box">
+                    <div class="stat-number" id="activeCases">15M+</div>
+                    <div class="stat-label">Active Cases</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="articles" class="page">
+        <div class="section-container">
+            <div class="section-header">
+                <h1 class="page-title">Health & Wellness Articles</h1>
+                <p class="page-subtitle">Expert advice for a healthier lifestyle</p>
+            </div>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-image" style="background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e1098091-0801-4f29-b176-158b28d17b80.png')"></div>
+                    <div class="article-content">
+                        <span class="article-tag nutrition-tag">NUTRITION</span>
+                        <h3 class="article-title">10 Super Foods for Immune Boost</h3>
+                        <p class="article-description">Discover the top foods that can naturally strengthen your immune system and keep you healthy year-round.</p>
+                        <a href="#" class="read-more-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image" style="background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/663ce9f5-8b41-4768-9f42-2e7a80846da8.png')"></div>
+                    <div class="article-content">
+                        <span class="article-tag fitness-tag">FITNESS</span>
+                        <h3 class="article-title">Morning Routine for Energy</h3>
+                        <p class="article-description">Simple exercises and habits to start your day with energy and maintain productivity throughout.</p>
+                        <a href="#" class="read-more-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image" style="background-image: url('https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2025/04/befunky-collage-99-1743936642.webp')"></div>
+                    <div class="article-content">
+                        <span class="article-tag mental-health-tag">MENTAL HEALTH</span>
+                        <h3 class="article-title">Mind Fulness Techniques</h3>
+                        <p class="article-description">Learn practical mindfulness exercises to reduce stress and improve mental clarity in daily life.</p>
+                        <a href="#" class="read-more-link">Read More →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <div id="about" class="page">
+        <div class="section-container">
+            <div class="section-header">
+                <h1 class="page-title">About HealthGuard</h1>
+                <p class="page-subtitle">Empowering individuals with accessible healthcare information</p>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <h2 class="about-title">Our Mission</h2>
+                    <p class="about-text">
+                        At HealthGuard, we believe that everyone deserves access to reliable health information. 
+                        Our platform combines artificial intelligence with medical expertise to provide personalized 
+                        health insights and recommendations.
+                    </p>
+                    <p class="about-text">
+                        We're committed to making healthcare more accessible and understandable, helping you make 
+                        informed decisions about your well-being.
+                    </p>
+                    <div class="about-values">
+                        <h3 class="values-title">Our Values</h3>
+                        <ul class="values-list">
+                            <li>• Accuracy and reliability</li>
+                            <li>• User privacy and security</li>
+                            <li>• Accessibility for all</li>
+                            <li>• Continuous innovation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-stat-card">
+                    <div class="stat-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-8m-8 0H3m2 0h8M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="about-stat-number">50,000+</h3>
+                    <p class="about-stat-label">Users helped with health insights</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="terms" class="page">
+        <div class="section-container max-width-terms">
+            <div class="section-header">
+                <h1 class="page-title">Terms & Conditions</h1>
+                <p class="page-subtitle">Please read these terms carefully before using our services</p>
+            </div>
+            <div class="terms-content-card">
+                <div class="prose">
+                    <h2>1. Medical Disclaimer</h2>
+                    <p>
+                        HealthGuard provides health information for educational purposes only. The content is not intended 
+                        to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice 
+                        of your physician or other qualified health provider with any questions you may have regarding a medical condition.
+                    </p>
+                    <h2>2. User Responsibilities</h2>
+                    <p>
+                        Users are responsible for their health decisions and should use the information provided as a guide 
+                        rather than definitive medical advice. We encourage consulting healthcare professionals for personalized medical advice.
+                    </p>
+                    <h2>3. Privacy Policy</h2>
+                    <p>
+                        We respect your privacy and are committed to protecting your personal information. Any health data 
+                        you provide is used solely for the purpose of generating recommendations and is not shared with third parties.
+                    </p>
+                    <h2>4. Intellectual Property</h2>
+                    <p>
+                        All content on this platform, including text, graphics, and algorithms, is the property of HealthGuard 
+                        and is protected by intellectual property laws.
+                    </p>
+                    <h2>5. Limitation of Liability</h2>
+                    <p>
+                        HealthGuard shall not be liable for any damages resulting from the use of information provided on this platform. 
+                        Users assume all risk associated with the use of our services.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-title">HealthGuard</h3>
+                    <p class="footer-text">Your trusted partner in health and wellness journey.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-links-title">Quick Links</h4>
+                    <ul class="footer-links-list">
+                        <li><button onclick="showPage('home')">Home</button></li>
+                        <li><button onclick="showPage('stats')">Statistics</button></li>
+                        <li><button onclick="showPage('articles')">Articles</button></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-links-title">Support</h4>
+                    <ul class="footer-links-list">
+                        <li><button onclick="showPage('about')">About Us</button></li>
+                        <li><button onclick="showPage('terms')">Terms</button></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-links-title">Stay Connected</h4>
+                    <p class="footer-text">Subscribe to our newsletter for health tips</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email" class="newsletter-input">
+                        <button class="newsletter-button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 HealthGuard. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
